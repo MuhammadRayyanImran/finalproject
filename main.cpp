@@ -19,6 +19,12 @@ int main() {
             }
         }
     }
+    int FoodX = 5;
+    int FoodY = 5;
+    grid [FoodY][FoodX] = '*';
+    grid [8][8] = '@';
+    grid [8][9] = 'O';
+    grid [8][10] = 'O';
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
             cout << grid[i][j];
@@ -31,3 +37,5 @@ int main() {
 
     return 0;
 }
+
+
