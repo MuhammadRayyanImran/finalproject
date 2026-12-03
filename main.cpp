@@ -3,7 +3,6 @@
 #include <conio.h>
 #include <cstdlib>
 #include <ctime>
-#include <algorithm>
 using namespace std;
 
 int main() {
@@ -81,21 +80,6 @@ int main() {
             break;
         }
 
-        int checkIdx = tail;
-        while (true) {
-            if (snakeX[checkIdx] == nextX && snakeY[checkIdx] == nextY) {
-                gameOver = true;
-                break;
-            }
-            if (checkIdx == head) {
-                break;
-            }
-            checkIdx = (checkIdx + 1) % Max_L;
-        }
-        if (gameOver) {
-            break;
-        }
-
         bool ateFood = (nextX == FoodX && nextY == FoodY);
 
         head = (head + 1) % Max_L;
@@ -105,7 +89,6 @@ int main() {
         if (ateFood) {
             score += 10;
             length++;
-            speed = 1 + (score / 30);
             FoodX = 1 + rand() % (width - 2);
             FoodY = 1 + rand() % (height - 2);
         } else {
@@ -139,8 +122,7 @@ int main() {
              << " | Dir: " << dir
              << " | Frame: " << frame << "     \n" << flush;
 
-        int delayMs = max(40, 150 - (speed - 1) * 15);
-        Sleep(delayMs);
+        Sleep(150);
     }
 
     COORD endCoord = {0, static_cast<SHORT>(height + 2)};
