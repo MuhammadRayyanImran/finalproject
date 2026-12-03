@@ -7,7 +7,7 @@ int main(){
    if(i==0 || i==height-1|| j==0 || j==width-1){
     cout<<"#";
    }else{
-    cout<<" ";//INT MAIN FUNCTION
+    cout<<" ";
    }
   }
   cout<<endl;
