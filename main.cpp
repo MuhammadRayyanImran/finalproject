@@ -125,8 +125,7 @@ int main() {
         Sleep(150);
     }
 
-    COORD endCoord = {0, static_cast<SHORT>(height + 2)};
-    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), endCoord);
+    
     cout << "Game Over! Final Score: " << score << " | Final Length: " << length << endl;
     return 0;
 }
