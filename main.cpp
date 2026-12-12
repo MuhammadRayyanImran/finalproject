@@ -1,7 +1,8 @@
 #include<iostream>
 #include<conio.h>
 #include<windows.h>
-
+#include<cstdlib>
+#include<ctime>
 using namespace std;
 int main()
 {
@@ -19,6 +20,7 @@ int main()
                 board[i][j]=' ';
         }
     }
+    srand(time(0));
 
   int X=8;
   int Y=7;
@@ -37,15 +39,26 @@ int foodY=5;
   board[foodX][foodY]='*';
   
     char direction='a';
-    bool grow=false;
+   
     
     while (true)
     {
-        if (_kbhit())
-        {
-            direction=_getch();
-        }
-    
+       if (_kbhit())
+{
+    char key = _getch();
+
+    if (key=='w' && direction!='s')
+        direction='w';
+
+    if (key=='s' && direction!='w')
+        direction='s';
+
+    if (key=='a' && direction!='d')
+        direction='a';
+
+    if (key=='d' && direction!='a')
+        direction='d';
+}
 
         system("cls");
             if (direction=='w')
@@ -78,8 +91,17 @@ int foodY=5;
 }
         if(X==foodX && Y==foodY)
         {
-            grow=true;
-            length++;
+
+            if(length < 100)
+    {
+        snakeX[length] = snakeX[length-1];
+        snakeY[length] = snakeY[length-1];
+        length++;
+    }
+
+            foodX=1+rand() % (height-2);
+            foodY=1+rand() % (width-2);
+
         }
 for(int i=length-1;i>0;i--)
 {
