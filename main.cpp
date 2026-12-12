@@ -27,6 +27,7 @@ int main()
 int snakeX[100];
 int snakeY[100];
 int length=3;
+int score=0;
 snakeX[0]=8;
 snakeY[0]=7;
 snakeX[1]=8;
@@ -44,7 +45,7 @@ int foodY=5;
     while (true)
     {
        if (_kbhit())
-{
+    {
     char key = _getch();
 
     if (key=='w' && direction!='s')
@@ -82,6 +83,7 @@ int foodY=5;
         {
             break;
         }
+        
         for(int i=1; i<height-1; i++)
 {
     for(int j=1; j<width-1; j++)
@@ -91,17 +93,28 @@ int foodY=5;
 }
         if(X==foodX && Y==foodY)
         {
-
+score+=10;
             if(length < 100)
-    {
+        {
         snakeX[length] = snakeX[length-1];
         snakeY[length] = snakeY[length-1];
         length++;
-    }
-
+        }
+    bool onSnake;
+do{
             foodX=1+rand() % (height-2);
             foodY=1+rand() % (width-2);
-
+             onSnake = false;
+            for(int i=0; i<length; i++)
+            {
+                if(snakeX[i]==foodX && snakeY[i]==foodY)
+                {
+                    onSnake = true;
+                    break;
+                }
+            }
+        }
+        while(onSnake);
         }
 for(int i=length-1;i>0;i--)
 {
@@ -128,8 +141,11 @@ for (int i=0; i<length; i++)
             {
                 cout<<board[i][j];
             }
+            
             cout<<endl;
         }
+        cout << "Score: " << score;
+        cout << " | Length: " << length;
         Sleep(150);
         }
 }
