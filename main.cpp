@@ -125,6 +125,17 @@ snakeY[i]=snakeY[i-1];
 // Update head position
 snakeX[0]=X;
 snakeY[0]=Y;
+//self collision
+bool collision = false;
+for (int i=0;i<length;i++) {
+    if (X == snakeX[i] && Y == snakeY[i]) {
+        collision = true;
+        break;
+    }
+}
+if (collision) {
+    break;
+}
 board[foodX][foodY]='*';
 // Draw snake
 for (int i=0; i<length; i++)
