@@ -128,7 +128,7 @@ snakeY[0]=Y;
 
 //self collision
 bool collision = false;
-for (int i=0;i<length;i++) {
+for (int i=1;i<length;i++) {
     if (X == snakeX[i] && Y == snakeY[i]) {
         collision = true;
         break;
@@ -158,11 +158,14 @@ for (int i=0; i<length; i++)
             
             cout<<endl;
         }
+
         // Display score and length
         cout << "Score: " << score;
         cout << " | Length: " << length;
         Sleep(150);
         }
+
+    //Game Over Message
     cout<<endl;
     cout<<"=================================="<<endl;
     cout<<" Bohat ho Gaya Tera. Game Over!"<<endl;
