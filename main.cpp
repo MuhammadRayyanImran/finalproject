@@ -102,8 +102,8 @@ score+=10;
         }
     bool onSnake;
 do{
-            foodX=1+rand() % (height-2);
-            foodY=1+rand() % (width-2);
+            foodX=2+rand() % (height-2);
+            foodY=2+rand() % (width-2);
              onSnake = false;
             for(int i=0; i<length; i++)
             {
@@ -144,6 +144,7 @@ for (int i=0; i<length; i++)
             
             cout<<endl;
         }
+        // Display score and length
         cout << "Score: " << score;
         cout << " | Length: " << length;
         Sleep(150);
