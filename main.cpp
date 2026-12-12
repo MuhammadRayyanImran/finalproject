@@ -125,6 +125,7 @@ snakeY[i]=snakeY[i-1];
 // Update head position
 snakeX[0]=X;
 snakeY[0]=Y;
+
 //self collision
 bool collision = false;
 for (int i=0;i<length;i++) {
@@ -136,7 +137,9 @@ for (int i=0;i<length;i++) {
 if (collision) {
     break;
 }
+
 board[foodX][foodY]='*';
+
 // Draw snake
 for (int i=0; i<length; i++)
 {
@@ -160,4 +163,12 @@ for (int i=0; i<length; i++)
         cout << " | Length: " << length;
         Sleep(150);
         }
+    cout<<endl;
+    cout<<"=================================="<<endl;
+    cout<<" Bohat ho Gaya Tera. Game Over!"<<endl;
+    cout<<"=================================="<<endl;
+    cout<<"Final Score: "<<score<<endl;
+    cout<<"Final Lenghth: "<<length<<endl;
+    cout<<"Tuwada Thank you for playing :)"<<endl;
+
 }
