@@ -1,4 +1,3 @@
-
 #include<iostream>
 #include<conio.h>
 #include<windows.h>
@@ -174,9 +173,21 @@ int main()
                     break;
                 }
             }
+    
 
             if(collision)
                 break;
+
+
+        if(eatingFood)
+{
+    score += 10;
+
+    if(length < 100)
+    {
+        length++;
+    }
+}
 
             // Move snake body
 
@@ -195,18 +206,8 @@ int main()
             // Eat food
 
             if(eatingFood)
-            {
-                score+=10;
-
-                if(length<100)
-                {
-                    snakeX[length]=snakeX[length-1];
-                    snakeY[length]=snakeY[length-1];
-
-                    length++;
-                }
-
-                bool onSnake;
+{
+            bool onSnake;
 
                 do
                 {
