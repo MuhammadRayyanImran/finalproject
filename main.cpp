@@ -44,7 +44,7 @@ int main()
             cout << "============================" << endl;
             cout << "        SNAKE GAME" << endl;
             cout << "============================" << endl;
-            cout << "1. Start Game" << endl;
+            cout << "1. Start Game " << endl;
             cout << "2. Instructions" << endl;
             cout << "3. Exit" << endl;
             cout << "Enter your choice: ";
