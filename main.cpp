@@ -32,7 +32,7 @@ int readNumber()
 int main()
 {
     const int height = 20;
-    const int width = 20;
+    const int width = 32;
     bool playAgain = false;
 
     srand((unsigned int)time(0));
@@ -77,6 +77,8 @@ int main()
         int snakeY[100] = { 9, 10, 11 };
         int length = 3;
         int score = 0;
+        int foodeaten = 0;
+        int speed = 150;
         int foodX = 4;
         int foodY = 5;
         char direction = 'a';
@@ -142,7 +144,12 @@ int main()
             if (collision)
                 break;
             if (eatingFood)
+            {
                 score += 10;
+                foodeaten++;
+                if(foodeaten % 5 == 0 && speed > 50)
+                    speed -= 10;
+                     }
             if (grow)
                 length++;
             if (!grow)
@@ -181,8 +188,8 @@ int main()
             }
 
             gotoxy(0, height);
-            cout << "Score: " << score << " | Length: " << length << flush;
-            Sleep(150);
+           cout << "Score: " << score << " | Length: " << length<< " | Speed: " << speed << flush;
+            Sleep(speed);
         }
 
         if (quitGame)
