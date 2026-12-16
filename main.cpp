@@ -247,6 +247,6 @@ int main()
         }
     }
 
-    cout << "Thanks for playing!" << endl;
+    cout << "Thanks for playing! :)" << endl;
     return 0;
 }
