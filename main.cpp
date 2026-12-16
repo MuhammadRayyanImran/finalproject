@@ -82,13 +82,10 @@ int main()
         int snakeY[100] = { 9, 10, 11 };
         int length = 3;
         int score = 0;
-
         int foodX = 4;
         int foodY = 5;
-
         char direction = 'a';
         bool quitGame = false;
-
         system("cls");
 
         // Draw the walls only once
@@ -228,7 +225,7 @@ int main()
 
         system("cls");
         cout << "==================================" << endl;
-        cout << "           GAME OVER" << endl;
+        cout << "           GAME OVER " << endl;
         cout << "==================================" << endl;
         cout << "Final Score: " << score << endl;
         cout << "Final Length: " << length << endl;
