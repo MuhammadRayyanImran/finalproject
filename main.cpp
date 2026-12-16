@@ -14,7 +14,6 @@ void gotoxy(int x, int y)
     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
 }
 
-// Reads a number. Returns 0 if the user types something else.
 int readNumber()
 {
     int number = 0;
@@ -27,6 +26,8 @@ int readNumber()
     cin.ignore(1000, '\n');
     return number;
 }
+
+
 
 int main()
 {
@@ -41,32 +42,29 @@ int main()
         if (!playAgain)
         {
             system("cls");
-            cout << "============================" << endl;
+            cout << "==============================" << endl;
             cout << "        SNAKE GAME" << endl;
-            cout << "============================" << endl;
-            cout << "1. Start Game " << endl;
-            cout << "2. Instructions" << endl;
-            cout << "3. Exit" << endl;
+            cout << "==============================" << endl;
+            cout << "1. Start Game  " << endl;
+            cout << "2. Instructions " << endl;
+            cout << "3. Exit " << endl;
             cout << "Enter your choice: ";
-
             int choice = readNumber();
-
             if (choice == 2)
             {
                 system("cls");
                 cout << "========== INSTRUCTIONS ==========" << endl;
-                cout << "Use W A S D to move." << endl;
-                cout << "Press Q to return to Main Menu." << endl;
-                cout << "Eat food (*) to increase your score." << endl;
-                cout << "Avoid walls and your own body." << endl;
+                cout << "-->Use W A S D to move." << endl;
+                cout << "-->Press Q to return to Main Menu." << endl;
+                cout << "-->Eat food (*) to increase your score." << endl;
+                cout << "-->Avoid walls and your own body." << endl;
+                cout <<"        "<<endl;
                 cout << "\nPress any key to return to menu...";
                 (void)_getch();
                 continue;
             }
-
             if (choice == 3)
                 break;
-
             if (choice != 1)
             {
                 cout << "Invalid choice!" << endl;
@@ -74,10 +72,7 @@ int main()
                 continue;
             }
         }
-
         playAgain = false;
-
-        // Snake starting position (X = row, Y = column)
         int snakeX[100] = { 8, 8, 8 };
         int snakeY[100] = { 9, 10, 11 };
         int length = 3;
@@ -87,8 +82,6 @@ int main()
         char direction = 'a';
         bool quitGame = false;
         system("cls");
-
-        // Draw the walls only once
         for (int i = 0; i < height; i++)
         {
             for (int j = 0; j < width; j++)
@@ -101,7 +94,6 @@ int main()
             cout << endl;
         }
 
-        // Draw the starting snake and food (gotoxy takes column, then row)
         gotoxy(snakeY[0] * 2, snakeX[0]);
         cout << "@ ";
         for (int i = 1; i < length; i++)
@@ -112,7 +104,7 @@ int main()
         gotoxy(foodY * 2, foodX);
         cout << "* ";
 
-        // Game loop
+        //sss loop
         while (true)
         {
             if (_kbhit())
@@ -124,7 +116,6 @@ int main()
                     quitGame = true;
                     break;
                 }
-
                 if (key == 'w' && direction != 's') direction = 'w';
                 if (key == 's' && direction != 'w') direction = 's';
                 if (key == 'a' && direction != 'd') direction = 'a';
@@ -133,62 +124,44 @@ int main()
 
             int newX = snakeX[0];
             int newY = snakeY[0];
-
             if (direction == 'w') newX--;
             if (direction == 's') newX++;
             if (direction == 'a') newY--;
             if (direction == 'd') newY++;
-
-            // Wall collision
             if (newX == 0 || newX == height - 1 || newY == 0 || newY == width - 1)
                 break;
-
             bool eatingFood = (newX == foodX && newY == foodY);
             bool grow = eatingFood && length < 100;
-
-            // Self collision (the tail moves away unless the snake grows)
             int checkLength = grow ? length : length - 1;
             bool collision = false;
-
             for (int i = 0; i < checkLength; i++)
             {
                 if (newX == snakeX[i] && newY == snakeY[i])
                     collision = true;
             }
-
             if (collision)
                 break;
-
             if (eatingFood)
                 score += 10;
-
             if (grow)
                 length++;
-
-            // Erase the tail if the snake is not growing
             if (!grow)
             {
                 gotoxy(snakeY[length - 1] * 2, snakeX[length - 1]);
                 cout << "  ";
             }
-
-            // Move the snake
             for (int i = length - 1; i > 0; i--)
             {
                 snakeX[i] = snakeX[i - 1];
                 snakeY[i] = snakeY[i - 1];
             }
-
             snakeX[0] = newX;
             snakeY[0] = newY;
-
-            // Old head becomes body, then draw the new head
             gotoxy(snakeY[1] * 2, snakeX[1]);
             cout << "o ";
             gotoxy(snakeY[0] * 2, snakeX[0]);
             cout << "@ ";
 
-            // Place new food away from the snake
             if (eatingFood)
             {
                 bool onSnake;
@@ -197,32 +170,25 @@ int main()
                     foodX = 1 + rand() % (height - 2);
                     foodY = 1 + rand() % (width - 2);
                     onSnake = false;
-
                     for (int i = 0; i < length; i++)
                     {
                         if (snakeX[i] == foodX && snakeY[i] == foodY)
                             onSnake = true;
                     }
                 } while (onSnake);
-
                 gotoxy(foodY * 2, foodX);
                 cout << "* ";
             }
 
-            // Show the score below the board
             gotoxy(0, height);
             cout << "Score: " << score << " | Length: " << length << flush;
-
             Sleep(150);
-        } // Game loop ends here
+        }
 
         if (quitGame)
             continue;
-
-        // Remove extra key presses left from the game
         while (_kbhit())
             (void)_getch();
-
         system("cls");
         cout << "==================================" << endl;
         cout << "           GAME OVER " << endl;
@@ -247,6 +213,6 @@ int main()
         }
     }
 
-    cout << "Thanks for playing! :)" << endl;
+    cout << "Tuwada shukriya khedan da!" << endl;
     return 0;
 }
