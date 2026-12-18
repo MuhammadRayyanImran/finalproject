@@ -36,6 +36,9 @@ int main()
     const int height = 20;
     const int width = 32;
     bool playAgain = false;
+    int level = 1;
+    int score = 0;
+    int length = 3;
 
     srand((unsigned int)time(0));
 
@@ -60,6 +63,7 @@ int main()
                 cout << "-->Press Q to return to Main Menu." << endl;
                 cout << "-->Eat food (*) to increase your score." << endl;
                 cout << "-->Avoid walls and your own body." << endl;
+                cout << "-->Press P to Pause the game." << endl;
                 cout <<"        "<<endl;
                 cout << "\nPress any key to return to menu...";
                 (void)_getch();
@@ -73,12 +77,13 @@ int main()
                 Sleep(1000);
                 continue;
             }
+            level = 1;
+            score = 0;
+            length = 3;
         }
         playAgain = false;
         int snakeX[100] = { 8, 8, 8 };
         int snakeY[100] = { 9, 10, 11 };
-        int length = 3;
-        int score = 0;
         int foodeaten = 0;
         int speed = 150;
         int foodX = 4;
@@ -86,15 +91,34 @@ int main()
         char direction = 'a';
         bool quitGame = false;
         system("cls");
+        char grid[20][32];
+        string fileName = "level1.txt";
+        if (level == 2) fileName = "level2.txt";
+        if (level == 3) fileName = "level3.txt";
+        ifstream file(fileName);
+        if (!file.is_open())
+        {
+            system("cls");
+            cout << "Error: " << fileName << " not found!" << endl;
+            Sleep(2000);
+            continue;
+        }
         for (int i = 0; i < height; i++)
         {
             for (int j = 0; j < width; j++)
             {
-                if (i == 0 || i == height - 1 || j == 0 || j == width - 1)
-                    cout << "# ";
-                else
-                    cout << "  ";
+                file >> grid[i][j];
+                if (grid[i][j] == '.' || grid[i][j] == 'O')
+                    grid[i][j] = ' ';
             }
+        }
+        file.close();
+
+        system("cls");
+        for (int i = 0; i < height; i++)
+        {
+            for (int j = 0; j < width; j++)
+                cout << grid[i][j] << " ";
             cout << endl;
         }
 
@@ -108,7 +132,7 @@ int main()
         gotoxy(foodY * 2, foodX);
         cout << "* ";
 
-        //sss loop
+        
         while (true)
         {
             if (_kbhit())
@@ -119,6 +143,19 @@ int main()
                 {
                     quitGame = true;
                     break;
+                }
+                if (key == 'p')
+                {
+                    gotoxy(0, height + 1);
+                    cout << "PAUSED - Press P to resume..." << flush;
+                    while (true)
+                    {
+                        if (_kbhit() && tolower(_getch()) == 'p')
+                            break;
+                        Sleep(50);
+                    }
+                    gotoxy(0, height + 1);
+                    cout << "                                   " << flush;
                 }
                 if (key == 'w' && direction != 's') direction = 'w';
                 if (key == 's' && direction != 'w') direction = 's';
@@ -132,16 +169,18 @@ int main()
             if (direction == 's') newX++;
             if (direction == 'a') newY--;
             if (direction == 'd') newY++;
-            if (newX == 0 || newX == height - 1 || newY == 0 || newY == width - 1)
+            if (grid[newX][newY] == '#' || grid[newX][newY] == 'X')
                 break;
             bool eatingFood = (newX == foodX && newY == foodY);
             bool grow = eatingFood && length < 100;
             int checkLength = grow ? length : length - 1;
             bool collision = false;
-            for (int i = 0; i < checkLength; i++)
-            {
+            for (int i = 0; i < checkLength; i++) {
                 if (newX == snakeX[i] && newY == snakeY[i])
+                {
                     collision = true;
+                break;
+            }
             }
             if (collision)
                 break;
@@ -151,6 +190,19 @@ int main()
                 foodeaten++;
                 if(foodeaten % 5 == 0 && speed > 50)
                     speed -= 10;
+                if (score == 50 && level == 1)
+                {
+                    level = 2;
+                    playAgain = true;
+                    break;
+                }
+                if (score == 100 && level == 2)
+                {
+                    level = 3;
+                    playAgain = true;
+                    break;
+                }
+
                      }
             if (grow)
                 length++;
@@ -178,7 +230,7 @@ int main()
                 {
                     foodX = 1 + rand() % (height - 2);
                     foodY = 1 + rand() % (width - 2);
-                    onSnake = false;
+                    onSnake = (grid[foodX][foodY] == '#' || grid[foodX][foodY] == 'X');
                     for (int i = 0; i < length; i++)
                     {
                         if (snakeX[i] == foodX && snakeY[i] == foodY)
@@ -190,11 +242,13 @@ int main()
             }
 
             gotoxy(0, height);
-           cout << "Score: " << score << " | Length: " << length<< " | Speed: " << speed << flush;
+            cout << "Score: " << score << " | Level: " << level << " | Length: " << length << " | Speed: " << speed << "  " << flush;
             Sleep(speed);
         }
 
         if (quitGame)
+            continue;
+            if (playAgain)
             continue;
         while (_kbhit())
             (void)_getch();
@@ -212,7 +266,12 @@ int main()
         int option = readNumber();
 
         if (option == 1)
+        {
             playAgain = true;
+            level = 1;
+            score = 0;
+            length = 3;
+        }
         else if (option == 3)
             break;
         else if (option != 2)
