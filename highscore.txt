@@ -1,1 +1,7 @@
-40
+0Rayyan 100 3 11
+Muhammad 130 2 10
+ALI 160 3 12
+ray 10 1 4
+hammad 10 1 4
+DON 90 1 7
+AS 10 1 4

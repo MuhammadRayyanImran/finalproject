@@ -53,7 +53,8 @@ int main()
             cout << "==============================" << endl;
             cout << "1. Start Game  " << endl;
             cout << "2. Instructions " << endl;
-            cout << "3. Exit " << endl;
+            cout << "3. High Scores " << endl;
+            cout << "4. Exit " << endl;
             cout << "Enter your choice: ";
             int choice = readNumber();
             if (choice == 2)
@@ -71,6 +72,59 @@ int main()
                 continue;
             }
             if (choice == 3)
+            {
+                system("cls");
+                cout << "========== HIGH SCORES ==========" << endl;
+                int lastScore =999999;    
+                int lastLine = 0;          
+                int shown = 0;        
+                for (int rank = 1; rank <= 5; rank++)
+                {
+                    int bestScore = -1;
+                    int bestLine = 0;
+                    int bestLevel = 0;
+                    int bestLength = 0;
+                    string bestName = "";
+                    int lineNo = 0;
+                    string name;
+                    int score, level, length;
+
+                    ifstream file("highscore.txt");
+                    while (file >> name >> score >> level >> length)
+                    {
+                        lineNo++;
+                        bool allowed = (score < lastScore) || (score == lastScore && lineNo > lastLine);
+
+                        if (allowed && score > bestScore)
+                        {
+                            bestScore = score;
+                            bestLine = lineNo;
+                            bestName = name;
+                            bestLevel = level;
+                            bestLength = length;
+                        }
+                    }
+                    file.close();
+
+                    if (bestScore == -1)
+                        break;           
+
+                    cout << rank << ". " << bestName << " | Score: " << bestScore
+                         << " | Level: " << bestLevel << " | Length: " << bestLength << endl;
+
+                    lastScore = bestScore;
+                    lastLine = bestLine;
+                    shown++;
+                }
+
+                if (shown == 0)
+                    cout << "No scores yet." << endl;
+
+                cout << "\nPress any key to return to menu...";
+                (void)_getch();
+                continue;
+            }
+            if (choice == 4)
                 break;
             if (choice != 1)
             {
@@ -292,9 +346,20 @@ int main()
         cout << "==================================" << endl;
         cout << "Final Score: " << score << endl;
         cout << "Final Length: " << length << endl;
+        if (score > 0)
+        {
+            cout << "\nEnter your name (no spaces): ";
+            string name;
+            cin >> name;
+            cin.ignore(1000, '\n');
+
+            ofstream file("highscore.txt", ios::app);              file << name << " " << score << " " << level << " " << length << endl;
+            file.close();
+        }
         cout << "\n1. Play Again" << endl;
         cout << "2. Main Menu" << endl;
-        cout << "3. Exit" << endl;
+        cout << "3. High Scores" << endl;
+        cout << "4. Exit" << endl;
         cout << "Enter your choice: ";
 
         int option = readNumber();
@@ -308,7 +373,29 @@ int main()
             speed = 150;
         }
         else if (option == 3)
-            break;
+        {
+            system("cls");
+            cout << "==================================" << endl;
+            cout << "           HIGH SCORES " << endl;
+            cout << "==================================" << endl;
+            ifstream file("highscore.txt");
+            if (file.is_open())
+            {
+                string name;
+                int score, level, length;
+                while (file >> name >> score >> level >> length)
+                {
+                    cout << name << " " << score << " " << level << " " << length << endl;
+                }
+                file.close();
+            }
+            else
+            {
+                cout << "No high scores available." << endl;
+            }
+            cout << "\nPress any key to return to the main menu...";
+            _getch();
+        }
         else if (option != 2)
         {
             cout << "Invalid choice! Returning to Main Menu." << endl;
