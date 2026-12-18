@@ -257,7 +257,7 @@ int main()
                     {
                          specialX = 1 + rand() % (height - 2);
                          specialY = 1 + rand() % (width - 2);
-                         specialTimer = 30;
+                         specialTimer = 50;
                          gotoxy(specialY * 2, specialX);
                          cout << "$ ";
                     }
@@ -385,7 +385,7 @@ int main()
                 int score, level, length;
                 while (file >> name >> score >> level >> length)
                 {
-                    cout << name << " " << score << " " << level << " " << length << endl;
+                    cout <<"Name:"<< name << " " <<"Score: " << score << " " <<"Level: " << level << " "<<"Length: " << length << endl;
                 }
                 file.close();
             }
@@ -396,6 +396,8 @@ int main()
             cout << "\nPress any key to return to the main menu...";
             _getch();
         }
+        else if (option == 4)
+            break;
         else if (option != 2)
         {
             cout << "Invalid choice! Returning to Main Menu." << endl;

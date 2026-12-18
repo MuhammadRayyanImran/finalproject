@@ -5,3 +5,11 @@ ray 10 1 4
 hammad 10 1 4
 DON 90 1 7
 AS 10 1 4
+d 100 2 7
+mbi 110 2 8
+mbi 100 2 7
+mbi 110 2 8
+mri 140 2 11
+mri 100 2 7
+mri 100 2 7
+MRI_PAINDU 350 3 21
