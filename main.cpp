@@ -2,6 +2,8 @@
 #include<conio.h>
 #include<windows.h>
 #include<cstdlib>
+#include<fstream>
+#include<string>
 #include<ctime>
 #include<cctype>
 using namespace std;
@@ -219,7 +221,6 @@ int main()
             Sleep(1000);
         }
     }
-
     cout << "Tuwada shukriya khedan da!" << endl;
     return 0;
 }
