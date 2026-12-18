@@ -84,10 +84,17 @@ int main()
         playAgain = false;
         int snakeX[100] = { 8, 8, 8 };
         int snakeY[100] = { 9, 10, 11 };
+        for (int i = 0; i < length; i++)
+               {
+                  snakeX[i] = 8;
+                  snakeY[i] = 9 + i;
+            }
         int foodeaten = 0;
         int speed = 150;
         int foodX = 4;
         int foodY = 5;
+        int specialX = -1, specialY = -1;
+        int specialTimer = 0;
         char direction = 'a';
         bool quitGame = false;
         system("cls");
@@ -115,6 +122,7 @@ int main()
         file.close();
 
         system("cls");
+        gotoxy(0, 0);
         for (int i = 0; i < height; i++)
         {
             for (int j = 0; j < width; j++)
@@ -190,13 +198,21 @@ int main()
                 foodeaten++;
                 if(foodeaten % 5 == 0 && speed > 50)
                     speed -= 10;
-                if (score == 50 && level == 1)
+                    if (foodeaten % 3 == 0)
+                    {
+                         specialX = 1 + rand() % (height - 2);
+                         specialY = 1 + rand() % (width - 2);
+                         specialTimer = 30;
+                         gotoxy(specialY * 2, specialX);
+                         cout << "$ ";
+                    }
+                if (foodeaten>= 5 && level == 1)
                 {
                     level = 2;
                     playAgain = true;
                     break;
                 }
-                if (score == 100 && level == 2)
+                if (foodeaten >= 5 && level == 2)
                 {
                     level = 3;
                     playAgain = true;
@@ -217,6 +233,23 @@ int main()
                 snakeY[i] = snakeY[i - 1];
             }
             snakeX[0] = newX;
+            if (specialTimer > 0)
+{
+    if (newX == specialX && newY == specialY)
+    {
+        score += 50;
+        specialTimer = 0;
+    }
+    else
+    {
+        specialTimer--;
+        if (specialTimer == 0)
+        {
+            gotoxy(specialY * 2, specialX);
+            cout << "  ";
+        }
+    }
+}
             snakeY[0] = newY;
             gotoxy(snakeY[1] * 2, snakeX[1]);
             cout << "o ";
