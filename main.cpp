@@ -39,6 +39,7 @@ int main()
     int level = 1;
     int score = 0;
     int length = 3;
+    int speed = 150;
 
     srand((unsigned int)time(0));
 
@@ -80,6 +81,7 @@ int main()
             level = 1;
             score = 0;
             length = 3;
+            speed = 150;
         }
         playAgain = false;
         int snakeX[100] = { 8, 8, 8 };
@@ -90,7 +92,6 @@ int main()
                   snakeY[i] = 9 + i;
             }
         int foodeaten = 0;
-        int speed = 150;
         int foodX = 4;
         int foodY = 5;
         int specialX = -1, specialY = -1;
@@ -304,6 +305,7 @@ int main()
             level = 1;
             score = 0;
             length = 3;
+            speed = 150;
         }
         else if (option == 3)
             break;
