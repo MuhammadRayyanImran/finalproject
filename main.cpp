@@ -28,7 +28,14 @@ int readNumber()
     cin.ignore(1000, '\n');
     return number;
 }
+void wrapAround(int &x, int &y, int height, int width)
+{
+    if (x <= 0) x = height - 2;
+    else if (x >= height - 1) x = 1;
 
+    if (y <= 0) y = width - 2;
+    else if (y >= width - 1) y = 1;
+}
 
 
 int main()
@@ -232,8 +239,9 @@ int main()
             if (direction == 's') newX++;
             if (direction == 'a') newY--;
             if (direction == 'd') newY++;
-            if (grid[newX][newY] == '#' || grid[newX][newY] == 'X')
-                break;
+          wrapAround(newX, newY, height, width);
+                   if (grid[newX][newY] == 'X')
+                       break;
             bool eatingFood = (newX == foodX && newY == foodY);
             bool grow = eatingFood && length < 100;
             int checkLength = grow ? length : length - 1;
